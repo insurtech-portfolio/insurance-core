@@ -49,9 +49,8 @@ Los siguientes procesos no forman parte de la primera versión:
 ## 4. Tecnologías
 
 ### Backend
-- Python
-- Django
-- Django REST Framework
+- Java 
+- Spring Boot
 
 ### Frontend
 - Next.js
