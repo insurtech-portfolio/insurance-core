@@ -71,7 +71,7 @@ Los siguientes procesos no forman parte de la primera versión:
 La solución tendrá una arquitectura separada en tres componentes:
 
 - Frontend: aplicación web desarrollada con Next.js.
-- Backend: API REST desarrollada con Django REST Framework.
+- Backend: API REST desarrollada con Spring Boot.
 - Base de datos: PostgreSQL.
 
 La comunicación entre frontend y backend se realizará mediante APIs REST.
