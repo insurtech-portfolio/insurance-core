@@ -1,0 +1,6 @@
+# Normalizar finales de línea
+* text=auto
+
+# Scripts
+/mvnw text eol=lf
+*.cmd text eol=crlf
