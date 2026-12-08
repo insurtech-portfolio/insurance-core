@@ -7,6 +7,9 @@ import com.insurtech.insurancecore.customer.domain.LegalEntity;
 import com.insurtech.insurancecore.customer.repository.PartyRepository;
 import com.insurtech.insurancecore.customer.repository.NaturalPersonRepository;
 import com.insurtech.insurancecore.customer.repository.LegalEntityRepository;
+import com.insurtech.insurancecore.customer.api.exception.CustomerNotFoundException;
+import com.insurtech.insurancecore.customer.service.model.CustomerDetails;
+
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -82,5 +85,49 @@ public class CustomerService {
         legalEntityRepository.save(legalEntity);
 
         return party.getId();
+    }
+
+    @Transactional(readOnly = true)
+    public CustomerDetails findCustomerById(UUID id) {
+        Party party = partyRepository.findById(id)
+                .orElseThrow(() -> new CustomerNotFoundException(id));
+
+        if (party.getPartyType() == PartyType.NATURAL_PERSON) {
+            NaturalPerson naturalPerson = naturalPersonRepository.findById(id)
+                    .orElseThrow(() -> new IllegalStateException(
+                            "La persona física no tiene su especialización correspondiente"
+                    ));
+
+            return new CustomerDetails(
+                    party.getId(),
+                    party.getPartyType().name(),
+                    party.getStatus().name(),
+                    party.getEmail(),
+                    party.getPhone(),
+                    naturalPerson.getFirstName(),
+                    naturalPerson.getLastName(),
+                    naturalPerson.getBirthDate(),
+                    null,
+                    null
+            );
+        }
+
+        LegalEntity legalEntity = legalEntityRepository.findById(id)
+                .orElseThrow(() -> new IllegalStateException(
+                        "La persona jurídica no tiene su especialización correspondiente"
+                ));
+
+        return new CustomerDetails(
+                party.getId(),
+                party.getPartyType().name(),
+                party.getStatus().name(),
+                party.getEmail(),
+                party.getPhone(),
+                null,
+                null,
+                null,
+                legalEntity.getLegalName(),
+                legalEntity.getTradeName()
+        );
     }
 }

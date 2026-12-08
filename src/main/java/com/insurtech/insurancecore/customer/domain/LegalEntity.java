@@ -55,4 +55,12 @@ public class LegalEntity {
 
         return legalEntity;
     }
+
+    public String getLegalName() {
+        return legalName;
+    }
+
+    public String getTradeName() {
+        return tradeName;
+    }
 }

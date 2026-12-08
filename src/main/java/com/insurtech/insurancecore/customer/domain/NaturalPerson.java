@@ -62,5 +62,17 @@ public class NaturalPerson {
 
         return naturalPerson;
     }
+
+    public String getFirstName() {
+        return firstName;
+    }
+
+    public String getLastName() {
+        return lastName;
+    }
+
+    public LocalDate getBirthDate() {
+        return birthDate;
+    }
 }
 
