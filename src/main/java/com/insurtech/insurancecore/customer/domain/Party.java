@@ -103,4 +103,16 @@ public class Party {
     public UUID getId() {
         return id;
     }
+
+    public PartyStatus getStatus() {
+        return status;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public String getPhone() {
+        return phone;
+    }
 }
